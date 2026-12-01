@@ -12,6 +12,7 @@
 #include <fstream>
 #include <map>
 #include <sstream>
+#include <stdexcept>
 
 using namespace std;
 
@@ -51,6 +52,8 @@ std::vector<int> parseFileForNumberPerLine(const std::string& fileName)
          spreadsheet.push_back(stoi(line));
       } catch (const std::invalid_argument&) {
          //Conversion failed
+      } catch (const std::out_of_range&) {
+         //Value does not fit in the target type; skip it
       }
       
    }
@@ -102,6 +105,8 @@ std::vector<int> parseLineForNumbers(const std::string& line)
          numbers.push_back(stoi(word));
       } catch (const std::invalid_argument&) {
          //Conversion failed
+      } catch (const std::out_of_range&) {
+         //Value does not fit in the target type; skip it
       }
    }
    return numbers;
@@ -129,6 +134,8 @@ std::vector<long> parseLineForLongNumbers(const std::string& line)
          numbers.push_back(stol(word));
       } catch (const std::invalid_argument&) {
          //Conversion failed
+      } catch (const std::out_of_range&) {
+         //Value does not fit in the target type; skip it
       }
    }
    return numbers;
